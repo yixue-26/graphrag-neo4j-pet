@@ -1,0 +1,13 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs / cache
+*.log
+__pycache__/
+
+# Neo4j runtime（不入库；由 load.cypher 从 data/ 生成）
+neo4j_data/

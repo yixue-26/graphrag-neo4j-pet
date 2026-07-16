@@ -1,0 +1,53 @@
+name,name_en,aliases,severity,is_genetic,description,source
+髋关节发育不良,Hip Dysplasia,CHD|HD,中,是,髋臼与股骨头匹配不良导致关节退变,OFA
+肘关节发育不良,Elbow Dysplasia,ED,中,是,肘关节发育异常引发骨关节炎,OFA
+血管肉瘤,Hemangiosarcoma,HSA,高,否,血管内皮恶性肿瘤常发于脾/心/肝,OMIA
+淋巴瘤,Lymphoma,LSA,高,否,淋巴细胞恶性肿瘤,OMIA
+进展性视网膜萎缩,Progressive Retinal Atrophy,PRA,中,是,感光细胞进行性退化致失明,OMIA
+肥厚型心肌病,Hypertrophic Cardiomyopathy,HCM,高,是,心室壁异常增厚致心衰,OMIA
+多囊肾病,Polycystic Kidney Disease,PKD,高,是,肾实质多发囊肿致慢性肾衰,OMIA
+椎间盘疾病,Intervertebral Disc Disease,IVDD,中,否,椎间盘退变突出压迫脊髓,OFA
+退行性脊髓病,Degenerative Myelopathy,DM,中,是,脊髓白质慢性退变致后肢瘫痪,OMIA
+髌骨脱位,Patellar Luxation,PL,中,是,髌骨从滑车沟脱位,OFA
+主动脉瓣下狭窄,Subvalvular Aortic Stenosis,SAS,中高,是,左室流出道狭窄致心脏负担,OMIA
+甲状腺功能减退,Hypothyroidism,甲减,低,是,甲状腺激素分泌不足,OMIA
+白内障,Cataracts,白内障,中,是,晶状体混浊致视力下降,OMIA
+肥胖,Obesity,超重,低,否,体脂过度蓄积影响健康,AKC
+运动诱发崩溃,Exercise-Induced Collapse,EIC,中,是,剧烈运动后后肢无力瘫倒,OMIA
+阿狄森病,Hypoadrenocorticism,Addison,中,是,肾上腺皮质功能不全,OMIA
+癫痫,Idiopathic Epilepsy,癫痫,中,是,反复发作的脑部异常放电,OMIA
+脊髓性肌萎缩,Spinal Muscular Atrophy,SMA,中,是,脊髓运动神经元退化致肌肉萎缩,OMIA
+短头气道综合征,Brachycephalic Obstructive Airway Syndrome,BOAS,中,是,短头结构致上呼吸道阻塞,icatcare
+慢性肾病,Chronic Kidney Disease,CKD,中,否,肾功能进行性不可逆下降,Merck
+糖尿病,Diabetes Mellitus,DM,中,否,胰岛素分泌或利用异常致高血糖,Merck
+胰腺炎,Pancreatitis,胰腺炎,中,否,胰腺炎症致消化酶异常激活,Merck
+骨关节炎,Osteoarthritis,OA,中,否,关节软骨退变继发慢性炎症,Merck
+细菌感染,Bacterial Infection,感染,中,否,细菌侵入引发炎症,Merck
+胃扩张扭转,Gastric Dilatation Volvulus,GDV|胃胀气|Bloat,高,否,胃膨胀并扭转致休克致命急症深胸犬高发,Merck
+气管塌陷,Tracheal Collapse,气管塌陷,中,否,气管环退变致咳嗽与呼吸困难玩具犬高发,Merck
+软骨骨化发育不良,Osteochondrodysplasia,OCD|折耳猫骨病,高,是,折耳基因致全身软骨异常与进行性关节炎,OMIA
+过敏性皮炎,Atopic Dermatitis,异位性皮炎|过敏,中,否,环境或食物过敏致慢性瘙痒性皮炎,Merck
+青光眼,Glaucoma,青光眼,高,否,眼内压升高致视神经损伤与失明,Merck
+牙周病,Periodontal Disease,牙结石|牙周炎,低,否,牙菌斑矿化致牙龈炎与牙齿脱落,Merck
+猫下泌尿道疾病,Feline Lower Urinary Tract Disease,FLUTD|猫自发性膀胱炎,中,否,膀胱与尿道炎症或梗阻公猫高发,Merck
+猫哮喘,Feline Asthma,猫哮喘,中,否,气道慢性炎症致支气管收缩与呼吸困难,Merck
+黏液瘤样二尖瓣病变,Myxomatous Mitral Valve Disease,MMVD|二尖瓣退行性病变,中高,否,二尖瓣退变脱垂致心脏返流与心衰老年小型犬高发,Merck
+心丝虫病,Heartworm Disease,心丝虫,高,否,犬恶丝虫经蚊叮寄居肺动脉与心脏,Merck
+跳蚤感染,Flea Infestation,跳蚤,低,否,跳蚤叮咬致瘙痒过敏性皮炎与贫血并传播绦虫,Merck
+蜱虫感染,Tick Infestation,蜱虫,低,否,蜱叮咬吸血并传播巴贝斯虫与莱姆病等,Merck
+耳螨感染,Ear Mites,Otodectic Mange|耳螨,低,否,耳道螨虫致剧烈瘙痒与黑褐色分泌物,Merck
+蛔虫感染,Roundworm Infection,蛔虫,低,否,蛔虫寄居小肠致营养不良幼宠可经胎盘或乳汁感染,Merck
+犬细小病毒病,Canine Parvovirus,细小|CPV,高,否,细小病毒致严重肠炎与白细胞下降幼犬致死率高,Merck
+犬瘟热,Canine Distemper,犬瘟热|CDV,高,否,麻疹病毒属致呼吸道胃肠神经症状致死率高,Merck
+犬传染性肝炎,Infectious Canine Hepatitis,ICH|腺病毒病,中,否,犬腺病毒1型致肝损伤,Merck
+犬传染性气管支气管炎,Canine Infectious Respiratory Disease,CIRD|犬窝咳|Kennel Cough,低,否,多病原致阵发性咳嗽群养高发,Merck
+猫泛白细胞减少症,Feline Panleukopenia,猫瘟|FPV|猫细小,高,否,猫细小病毒致白细胞骤降与肠炎致死率高,Merck
+猫杯状病毒感染,Feline Calicivirus Infection,FCV,中,否,致口腔溃疡与上呼吸道症状,Merck
+猫病毒性鼻气管炎,Feline Herpesvirus 1 Infection,FHV-1|猫鼻支,中,否,疱疹病毒致打喷嚏结膜炎终生潜伏,Merck
+猫传染性腹膜炎,Feline Infectious Peritonitis,FIP,高,否,冠状病毒变异致渗出性或肉芽肿性致死性疾病,Merck
+猫白血病,Feline Leukemia Virus Infection,FeLV,高,否,反转录病毒致免疫抑制贫血与肿瘤,Merck
+猫免疫缺陷病毒感染,Feline Immunodeficiency Virus Infection,FIV|猫艾滋,中,否,慢病毒致免疫抑制多经咬伤传播,Merck
+狂犬病,Rabies,狂犬病,致命,否,弹状病毒致致命性脑炎人畜共患,Merck
+钩端螺旋体病,Leptospirosis,钩体病,中,否,钩端螺旋体经尿传播致肝肾衰竭人畜共患,Merck
+柯利眼异常,Collie Eye Anomaly,CEA|脉络膜发育不全,中,是,脉络膜与巩膜发育异常致视力受损,OMIA
+库欣综合征,Hyperadrenocorticism,Cushing,中,否,皮质醇分泌过多致多饮多食与皮肤改变,Merck

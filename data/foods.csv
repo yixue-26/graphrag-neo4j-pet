@@ -1,0 +1,27 @@
+name,name_en,aliases,category,source
+葡萄,Grape,葡萄干|raisins,水果,ASPCA
+巧克力,Chocolate,可可|theobromine,零食,ASPCA
+木糖醇,Xylitol,木糖醇,添加剂,Pet Poison Helpline
+洋葱,Onion,大蒜|garlic|韭菜|chives|大葱|leeks,蔬菜,ASPCA
+夏威夷果,Macadamia Nut,澳洲坚果,坚果,ASPCA
+咖啡因,Caffeine,咖啡|茶,饮品,ASPCA
+酒精,Ethanol,酒精|alcohol,饮品,ASPCA
+鳄梨,Avocado,牛油果,水果,ASPCA
+百合,Lily,百合属,植物,ASPCA
+生面团,Yeast Dough,酵母面团,主食,ASPCA
+维生素D,Vitamin D,胆钙化醇|rodenticide,毒物,ASPCA
+烟碱,Nicotine,尼古丁|烟草,毒物,ASPCA
+大麻,Marijuana,THC|大麻|cannabis,毒物,ASPCA
+食盐,Excess Salt,盐中毒,毒物,ASPCA
+毒蘑菇,Toxic Mushrooms,毒蕈,植物,ASPCA
+啤酒花,Hops,啤酒花,植物,ASPCA
+铁剂过量,Iron Overdose,铁,毒物,ASPCA
+杜鹃花,Rhododendron,杜鹃|azalea,植物,ASPCA
+夹竹桃,Oleander,夹竹桃,植物,ASPCA
+水仙,Daffodil,水仙|黄水仙,植物,ASPCA
+郁金香,Tulip,郁金香,植物,ASPCA
+高磷食物,High-Phosphorus Food,内脏|奶制品,饮食类别,Merck
+高脂食物,High-Fat Food,肥肉|油炸,饮食类别,Merck
+高糖食物,High-Sugar Food,甜食|糖,饮食类别,Merck
+高钠食物,High-Sodium Food,腌制品|咸食,饮食类别,Merck
+高镁食物,High-Magnesium Food,高镁,饮食类别,Merck

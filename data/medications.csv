@@ -1,0 +1,31 @@
+name,name_en,aliases,drug_class,otc_or_rx,source
+美洛昔康,Meloxicam,Metacam|美洛昔康,NSAID非甾体抗炎药,RX,Plumbs
+卡洛芬,Carprofen,Rimadyl|卡洛芬,NSAID非甾体抗炎药,RX,Plumbs
+对乙酰氨基酚,Acetaminophen,Paracetamol|Tylenol|泰诺,解热镇痛药,OTC,Plumbs
+布洛芬,Ibuprofen,Advil|Motrin|布洛芬,NSAID非甾体抗炎药,OTC,Plumbs
+阿莫西林,Amoxicillin,阿莫西林|Amoxil,β-内酰胺抗生素,RX,Plumbs
+阿莫西林克拉维酸钾,Amoxicillin Clavulanate,Clavamox|奥韦,β-内酰胺抗生素含酶抑制剂,RX,Plumbs
+头孢氨苄,Cephalexin,Keflex|头孢氨苄,头孢类抗生素,RX,Plumbs
+甲硝唑,Metronidazole,Flagyl|甲硝唑,抗厌氧菌抗原虫药,RX,Plumbs
+多西环素,Doxycycline,多西环素,四环素类抗生素,RX,Plumbs
+恩诺沙星,Enrofloxacin,Baytril|恩诺沙星,氟喹诺酮类抗生素猫高剂量慎用,RX,Plumbs
+地高辛,Digoxin,地高辛,强心苷类,RX,Plumbs
+苯巴比妥,Phenobarbital,苯巴比妥,抗癫痫药,RX,Plumb's
+马罗匹坦,Maropitant,Cerenia|马罗匹坦,NK1受体拮抗剂止吐,RX,Plumbs
+昂丹司琼,Ondansetron,昂丹司琼|枢复宁,5-HT3受体拮抗剂止吐,RX,Plumbs
+左旋甲状腺素,Levothyroxine,左旋甲状腺素|ThyroTabs,甲状腺激素替代,RX,Plumbs
+泼尼松,Prednisone,强的松|泼尼松,糖皮质激素抗炎免疫抑制,RX,Plumbs
+地塞米松,Dexamethasone,地塞米松,糖皮质激素,RX,Plumbs
+多柔比星,Doxorubicin,阿霉素|多柔比星,蒽环类化疗药,RX,Plumbs
+呋塞米,Furosemide,速尿|Lasix,袢利尿剂心衰,RX,Plumbs
+贝那普利,Benazepril,贝那普利,ACE抑制剂心肾,RX,Plumb's
+氨基葡萄糖软骨素,Glucosamine Chondroitin,关节宝|Dasuquin,关节软骨营养补充剂,OTC,Plumb's
+芬苯达唑,Fenbendazole,芬苯达唑|Panacur,苯并咪唑类驱虫药,RX,Plumbs
+塞拉菌素,Selamectin,大宠爱|Revolution,大环内酯类外用驱虫跳蚤耳螨心丝虫预防,RX,Plumb's
+米尔贝肟,Milbemycin Oxime,米尔贝肟,大环内酯类心丝虫预防与驱虫,RX,Plumb's
+伊维菌素,Ivermectin,伊维菌素|Heartgard,大环内酯类驱虫心丝虫预防MDR1突变犬慎用,RX,Plumb's
+沙丁胺醇,Albuterol,沙丁胺醇,β2激动剂支气管扩张猫哮喘吸入,RX,Plumb's
+甲氧苄啶磺胺甲噁唑,Trimethoprim Sulfamethoxazole,TMS|复方新诺明,磺胺类抗生素,RX,Plumb's
+氯苯那敏,Chlorpheniramine,扑尔敏,第一代抗组胺药过敏,RX,Plumb's
+奥美拉唑,Omeprazole,奥美拉唑,质子泵抑制剂胃肠溃疡,RX,Plumb's
+葡萄糖电解质液,Oral Rehydration Solution,ORS|补液盐,口服补液纠正脱水,OTC,Merck
