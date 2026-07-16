@@ -1,4 +1,4 @@
-# grapgrag-neo4j-pet · 宠物养护知识图谱
+# graphrag-neo4j-pet · 宠物养护知识图谱
 
 > **GraphRAG + Neo4j 双图谱** 宠物养护知识检索与风险链可视化系统。
 >
