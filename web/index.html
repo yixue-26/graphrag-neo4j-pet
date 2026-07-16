@@ -15,7 +15,6 @@
   button { background: #1677ff; color: #fff; border: none; cursor: pointer; white-space: nowrap; }
   button:hover { background: #0958d9; }
   button.ghost { background: #fff; color: #1677ff; border: 1px solid #1677ff; }
-  button:disabled { background: #bbb; cursor: default; }
   #main { display: flex; height: calc(100vh - 50px); }
   #viz { flex: 1; background: #fff; min-width: 0; }
   #chatpanel { width: 420px; display: flex; flex-direction: column; background: #fff; border-left: 1px solid #e8e8e8; }
@@ -31,10 +30,44 @@
   .msg.user .bubble { display: inline-block; background: #e6f4ff; border: 1px solid #bae0ff; border-radius: 8px; padding: 6px 10px; max-width: 88%; text-align: left; }
   .msg.ai .bubble { background: #fafafa; border: 1px solid #f0f0f0; border-radius: 8px; padding: 8px 10px; }
   .msg .meta { font-size: 11px; color: #888; margin: 3px 0 0; }
-  .bubble pre { white-space: pre-wrap; word-wrap: break-word; margin: 0; font-family: inherit; }
+  .bubble pre { white-space: pre-wrap; word-wrap: break-word; margin: 4px 0; font-family: "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-size: 12px; background: #f5f5f5; padding: 8px 10px; border-radius: 4px; overflow-x: auto; }
+  .bubble code { background: #f5f5f5; padding: 1px 4px; border-radius: 3px; font-family: "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace; font-size: 12px; }
+  .bubble pre code { background: none; padding: 0; }
+  .bubble h1, .bubble h2, .bubble h3, .bubble h4 { margin: 10px 0 4px; font-size: 14px; color: #1d2129; }
+  .bubble h1 { font-size: 15px; }
+  .bubble h2 { font-size: 14px; }
+  .bubble h3 { font-size: 13px; }
+  .bubble ul, .bubble ol { margin: 4px 0; padding-left: 18px; }
+  .bubble li { margin-bottom: 2px; }
+  .bubble blockquote { margin: 6px 0; padding: 4px 10px; border-left: 3px solid #bae0ff; color: #555; background: #f0f8ff; border-radius: 0 4px 4px 0; }
+  .bubble table { border-collapse: collapse; margin: 6px 0; font-size: 12px; width: 100%; }
+  .bubble th, .bubble td { border: 1px solid #e8e8e8; padding: 4px 8px; text-align: left; }
+  .bubble th { background: #fafafa; font-weight: 600; }
+  .bubble a { color: #1677ff; text-decoration: none; }
+  .bubble a:hover { text-decoration: underline; }
+  .bubble hr { border: none; border-top: 1px solid #f0f0f0; margin: 8px 0; }
+  /* 引用面板 */
+  .cite-toggle { display: inline-block; font-size: 11px; color: #1677ff; cursor: pointer; margin-top: 6px; user-select: none; }
+  .cite-toggle:hover { text-decoration: underline; }
+  .cite-panel { display: none; margin-top: 6px; border-top: 1px dashed #e8e8e8; padding-top: 6px; max-height: 280px; overflow-y: auto; }
+  .cite-panel.open { display: block; }
+  .cite-group { margin-bottom: 8px; }
+  .cite-group-title { font-size: 11px; font-weight: 600; color: #555; margin-bottom: 3px; }
+  .cite-item { font-size: 12px; background: #f9f9f9; border: 1px solid #f0f0f0; border-radius: 4px; padding: 5px 8px; margin-bottom: 4px; line-height: 1.6; cursor: pointer; }
+  .cite-item:hover { background: #f0f7ff; border-color: #bae0ff; }
+  .cite-item .cite-title { font-weight: 600; color: #1d2129; margin-bottom: 2px; }
+  .cite-item .cite-body { color: #555; display: none; white-space: pre-wrap; word-break: break-all; margin-top: 3px; padding-top: 3px; border-top: 1px solid #eee; }
+  .cite-item.expanded .cite-body { display: block; }
   .chatinput { border-top: 1px solid #f0f0f0; padding: 8px 10px; display: flex; gap: 8px; align-items: flex-end; }
   .chatinput textarea { flex: 1; resize: none; height: 56px; }
   .err { color: #d4380d; }
+  #loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); color: #888; font-size: 13px; }
+  /* 免责弹窗 */
+  #mask { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 99; }
+  #mask .card { background: #fff; border-radius: 10px; padding: 24px 28px; max-width: 460px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+  #mask h2 { margin: 0 0 10px; font-size: 17px; color: #874d00; }
+  #mask p { font-size: 13px; line-height: 1.8; margin: 0 0 16px; }
+  #mask button { width: 100%; padding: 9px; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -46,7 +79,7 @@
   <div class="controls">
     <select id="breed" onchange="renderBreed()"></select>
     <span style="font-size:12px;color:#888">深度</span>
-    <input id="depth" type="number" min="1" max="8" value="2" style="width:54px" onchange="renderBreed()" />
+    <input id="depth" type="number" min="1" max="8" value="1" style="width:54px" onchange="renderBreed()" />
     <button onclick="renderBreed()">风险链</button>
     <input id="food" placeholder="食物如 葡萄" style="width:110px" />
     <button class="ghost" onclick="checkFood()">查毒性</button>
@@ -54,7 +87,7 @@
   </div>
 </header>
 <div id="main">
-  <div id="viz"></div>
+  <div id="viz"><div id="loading">加载中…</div></div>
   <div id="chatpanel">
     <div class="legend">
       <h3>图例</h3>
@@ -70,131 +103,215 @@
     </div>
     <div id="chatlog"><div class="msg ai"><div class="bubble">你好！问养护问题，如「金毛能吃葡萄吗」「猫能吃泰诺吗」「折耳猫遗传病」。</div></div></div>
     <div class="chatinput">
-      <textarea id="q" placeholder="问：为什么猫不能吃泰诺？"></textarea>
-      <button onclick="ask()">问 RAG</button>
+      <textarea id="q" placeholder="宠物问题走知识库，其他问题直接回答"></textarea>
+      <button onclick="ask()">发送</button>
     </div>
   </div>
 </div>
 
-<script src="neovis.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="vis-network.min.js"></script>
 <script>
-const BOLT = "bolt://10.10.61.188:7687";
-const AUTH = { server_user: "neo4j", server_password: "petcare2026" };
 const API = "/api"; const DATASET = "pet-care";
 const BREEDS = ["金毛寻回犬","拉布拉多寻回犬","彭布罗克威尔士柯基","贵宾犬","西伯利亚雪橇犬","布偶猫","英国短毛猫","美国短毛猫","波斯猫","缅因猫","柴犬","法国斗牛犬","英国斗牛犬","比熊犬","博美犬","吉娃娃","边境牧羊犬","德国牧羊犬","萨摩耶","腊肠犬","北京犬","暹罗猫","苏格兰折耳猫","斯芬克斯无毛猫","孟加拉豹猫"];
 
-/* 显式颜色 + 字号 + 关系样式 */
-const L = {
-  Breed:      { caption: "name", size: 34, color: "#52c41a" },
-  Species:    { caption: "name", size: 28, color: "#8c8c8c" },
-  Disease:    { caption: "name", size: 26, color: "#fa8c16" },
-  Medication: { caption: "name", size: 24, color: "#1677ff" },
-  Food:       { caption: "name", size: 22, color: "#f5222d" },
-  Symptom:    { caption: "name", size: 20, color: "#722ed1" },
-  BodySystem: { caption: "name", size: 18, color: "#d9d9d9" },
-  Vaccine:    { caption: "name", size: 26, color: "#13c2c2" }
-};
-const R = {
-  SUSCEPTIBLE_TO: { caption: "易感", thickness: 3, color: "#fa8c16" },
-  TOXIC_TO:       { caption: "毒",  thickness: 3, color: "#f5222d" },
-  UNSAFE_FOR:     { caption: "禁用",thickness: 3, color: "#d4380d" },
-  TREATS:         { caption: "治疗",thickness: 2, color: "#1677ff" },
-  AVOID_FOOD:     { caption: "忌口",thickness: 2, color: "#faad14" },
-  INDICATES:      { caption: "提示",thickness: 1, color: "#8c8c8c" },
-  BELONGS_TO:     { caption: false, thickness: 1, color: "#d9d9d9" },
-  PREVENTED_BY:   { caption: "预防",thickness: 2, color: "#13c2c2" }
+const VIZ_OPTIONS = {
+  physics: { solver: "forceAtlas2Based", forceAtlas2Based: { gravitationalConstant: -70, centralGravity: 0.01,
+    springLength: 140, springConstant: 0.06, damping: 0.4, avoidOverlap: 0.6 },
+    stabilization: { iterations: 180, updateInterval: 25 } },
+  nodes: { shape: "dot", borderWidth: 1.5, shadow: true, font: { size: 13, color: "#333", face: "sans-serif" } },
+  edges: { smooth: { type: "continuous" }, arrows: { to: { enabled: true, scaleFactor: 0.55 } },
+    font: { size: 10, color: "#888", strokeWidth: 0, face: "sans-serif" }, color: { color: "#bbb", highlight: "#555" } },
+  interaction: { hover: true, tooltipDelay: 100 }
 };
 
-let viz = null;
+const nodesDS = new vis.DataSet([]);
+const edgesDS = new vis.DataSet([]);
+let network = null;
 const chatlog = document.getElementById("chatlog");
 
-function cfg(cypher) {
-  return { container_id: "viz", server_url: BOLT, ...AUTH, labels: L, relationships: R,
-    initial_cypher: cypher,
-    visConfig: {
-      groups: {
-        Breed:      { color: { background: "#52c41a", border: "#389e0d", highlight: { background: "#52c41a" } } },
-        Species:    { color: { background: "#8c8c8c", border: "#595959", highlight: { background: "#8c8c8c" } } },
-        Disease:    { color: { background: "#fa8c16", border: "#d46b08", highlight: { background: "#fa8c16" } } },
-        Medication: { color: { background: "#1677ff", border: "#0958d9", highlight: { background: "#1677ff" } } },
-        Food:       { color: { background: "#f5222d", border: "#a8071a", highlight: { background: "#f5222d" } } },
-        Symptom:    { color: { background: "#722ed1", border: "#531dab", highlight: { background: "#722ed1" } } },
-        BodySystem: { color: { background: "#d9d9d9", border: "#8c8c8c", highlight: { background: "#d9d9d9" } } },
-        Vaccine:    { color: { background: "#13c2c2", border: "#08979c", highlight: { background: "#13c2c2" } } }
-      },
-      physics: { solver: "forceAtlas2Based", forceAtlas2Based: { gravitationalConstant: -80, centralGravity: 0.005,
-      springLength: 200, springConstant: 0.08, damping: 0.4, avoidOverlap: 0.5 }, stabilization: { iterations: 200,
-      updateInterval: 25 } }, nodes: { shape: "dot", borderWidth: 1.5, shadow: true }, edges: { smooth: { type: "continuous" },
-      arrows: { to: { enabled: true, scaleFactor: 0.6 } } } } };
+function initNetwork() {
+  network = new vis.Network(document.getElementById("viz"), { nodes: nodesDS, edges: edgesDS }, VIZ_OPTIONS);
 }
-/* neovis v1.6 不应用 label/visConfig 的 color，渲染后强制上色 */
-const COLORS = {
-  Breed: "#52c41a", Species: "#8c8c8c", Disease: "#fa8c16", Medication: "#1677ff",
-  Food: "#f5222d", Symptom: "#722ed1", BodySystem: "#d9d9d9", Vaccine: "#13c2c2"
-};
-function applyColors() {
+function setLoading(t){ var ld = document.getElementById("loading"); if (ld) ld.innerHTML = t; }
+function renderGraph(data) {
+  setLoading("");
+  // 后端已注入 color/size/title；只补 font
+  data.nodes.forEach(function(n){ n.font = { size: Math.round(n.size * 0.42), color: "#333" }; });
+  nodesDS.clear(); edgesDS.clear();
+  nodesDS.update(data.nodes); edgesDS.update(data.edges);
+}
+async function fetchGraph(path, body) {
+  setLoading("查询中…");
+  nodesDS.clear(); edgesDS.clear();
   try {
-    var nodes = viz._network.body.data.nodes;
-    var upd = [];
-    nodes.get().forEach(function(n) {
-      var grp = n.group || n.label;
-      var c = COLORS[grp];
-      if (c) upd.push({ id: n.id, color: { background: c, border: c, highlight: { background: c, border: c }, hover: { background: c, border: c } } });
-    });
-    if (upd.length) nodes.update(upd);
-  } catch(e) {}
-}
-function render(cy) {
-  if(viz){try{viz._network.destroy()}catch(e){}document.getElementById("viz").innerHTML="";}
-  viz = new NeoVis.default(cfg(cy)); viz.render();
-  var tries = 0;
-  var t = setInterval(function() {
-    tries++;
-    if (viz._network && viz._network.body.data.nodes.length > 0) { applyColors(); clearInterval(t); }
-    else if (tries > 40) clearInterval(t);
-  }, 300);
+    var opt = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+    var res = await fetch(API + "/graph/" + path, opt);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    renderGraph(await res.json());
+  } catch (e) {
+    setLoading('<span style="color:#d4380d">加载失败：' + e + "</span>");
+  }
 }
 function renderBreed() {
   var b = document.getElementById("breed").value;
-  var raw = parseInt(document.getElementById("depth").value, 10);
-  var d = (isNaN(raw) || raw < 1) ? 2 : raw;   // 非法值回退默认 2
-  // 变长路径取 N 跳邻居，去重返回节点+边（避免 RETURN p 的路径组合爆炸）
-  render(
-    "MATCH (b:Breed {name:'" + b + "'})-[*0.." + d + "]-(n) " +
-    "WITH collect(DISTINCT n) AS ns " +
-    "UNWIND ns AS a " +
-    "MATCH (a)-[r]-(c) WHERE c IN ns " +
-    "RETURN DISTINCT a, r, c"
-  );
+  var d = parseInt(document.getElementById("depth").value, 10) || 1;
+  fetchGraph("breed", { name: b, depth: d });
 }
 function checkFood() {
-  const f = document.getElementById("food").value.trim();
-  if(!f)return;
-  render("MATCH (f:Food {name:'"+f+"'})-[r:TOXIC_TO]->(s:Species) RETURN f,s,r");
+  var f = document.getElementById("food").value.trim();
+  if (!f) return;
+  fetchGraph("food", { name: f });
 }
-function showVaccines() {
-  render("MATCH (d:Disease)-[r:PREVENTED_BY]->(v:Vaccine) RETURN d,v,r");
-}
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function showVaccines() { fetchGraph("vaccines"); }
+
+/* ===== Chat：主题路由 + 多轮记忆 ===== */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function renderMd(s){return DOMPurify.sanitize(marked.parse(String(s||"")));}
 function addMsg(role,html){var d=document.createElement("div");d.className="msg "+role;d.innerHTML='<div class="bubble">'+html+'</div>';chatlog.appendChild(d);chatlog.scrollTop=chatlog.scrollHeight;}
-async function ask(){
-  var q=document.getElementById("q").value.trim();if(!q)return;addMsg("user",esc(q));document.getElementById("q").value="";
-  var p=document.createElement("div");p.className="msg ai";p.innerHTML='<div class="bubble">查询中…</div>';chatlog.appendChild(p);chatlog.scrollTop=chatlog.scrollHeight;
+
+/* ---------- 多轮记忆核心 ---------- */
+var chatHistory=[];        // [{role, content, topic}]
+var currentTopic=null;     // "pet" | "general" | null（追踪当前对话主题）
+var MAX_TURNS=20;
+
+function addToHistory(role,content,topic){
+  chatHistory.push({role:role,content:content,topic:topic});
+  if(chatHistory.length>MAX_TURNS)chatHistory.splice(0,chatHistory.length-MAX_TURNS);
+  currentTopic=topic;
+}
+
+/* ---------- 宠物主题检测（带上下文继承） ---------- */
+var PET_KW=new Set("猫 狗 犬 猫咪 狗狗 宠物 兽医 疫苗 驱虫 绝育 猫粮 狗粮 猫砂 项圈 牵引绳 宠物医院 铲屎官 毛孩子 肉垫 喵 汪 布偶 英短 美短 折耳 暹罗 缅因 波斯 无毛猫 孟加拉 金毛 拉布拉多 柯基 贵宾 泰迪 雪橇 哈士奇 萨摩耶 柴犬 法斗 比熊 博美 吉娃娃 边牧 德牧 腊肠 北京犬 骨折 髋关节 白内障 犬瘟 细小 猫瘟 猫藓 耳螨 肾病 心脏病 胰腺炎 皮肤病 呕吐 腹泻 发烧 咳嗽 打喷嚏 流鼻涕 不吃东西 没精神 泪痕 掉毛 脱毛 口臭 便血 尿血 葡萄 巧克力 洋葱 大蒜 木糖醇 百合 牛奶 鸡骨头 夏威夷果 泰诺 布洛芬 对乙酰氨基酚 阿司匹林 伊丽莎白圈 妙鲜包 罐头 冻干 营养膏 化毛膏 猫草 益生菌 抗生素 消炎药 止痛药 眼药水 耳药水 洗澡 梳毛 剪指甲 打疫苗 做绝育 体检 就医 住院 急救 中毒 过敏 寄生虫 跳蚤 蜱虫 蛔虫 绦虫 心丝虫 细菌 病毒 真菌 感染 免疫 遗传 基因 寿命 老年 幼犬 幼猫 怀孕 哺乳 断奶 社训 训练 应激 航空箱 猫爬架 猫抓板 磨牙 零食 磷虾 三文鱼 鸡胸肉 牛肉 羊肉 鱼油 卵磷脂 钙片 维生素 蛋白质 纤维 水分 脱水 肥胖 减肥 糖尿病 甲亢 甲减 肝病 肺病 膀胱 结石 尿路 肠胃 便秘 胀气 吞异物 中暑 冻伤 烫伤 咬伤 抓伤 车祸 误食 骨裂 扭伤 韧带 半月板 眼睛 耳朵 鼻子 口腔 牙齿 爪子 尾巴 肚子 脖子 皮肤 毛发".split(" "));
+function hasPetKeyword(text){for(var w of PET_KW)if(text.indexOf(w)!==-1)return true;return false;}
+/* 判定路由：有关键词→宠物；无关键词但上一轮是宠物→继承；否则→通用 */
+function resolveTopic(text){
+  if(hasPetKeyword(text))return "pet";
+  if(currentTopic==="pet")return "pet";
+  return "general";
+}
+
+/* ---------- Ollama 直答（适度带历史） ---------- */
+var SYS_GENERAL="你是一个友好的AI助手。请用中文回答，使用 Markdown 格式。正常对话即可，不要刻意引用之前的对话内容，除非用户明确提到了。";
+async function askOllama(question){
+  var msgs=[{role:"system",content:SYS_GENERAL}];
+  /* 只带最近 6 条历史 */
+  var h=chatHistory.slice(-6);
+  for(var i=0;i<h.length;i++)msgs.push({role:h[i].role,content:h[i].content});
+  msgs.push({role:"user",content:question});
+  var r=await fetch("/ollama/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen2.5:14b",messages:msgs,stream:false,temperature:0.7})});
+  if(!r.ok)throw new Error("Ollama HTTP "+r.status);
+  var d=await r.json();
+  return d.choices[0].message.content;
+}
+
+/* ---------- 指代消解（前端用 Ollama 把追问重写成独立问题） ---------- */
+async function rewriteQuery(question){
+  var h=chatHistory.slice(-6).map(function(t){return(t.role==="user"?"用户":"助手")+": "+t.content;}).join("\n");
+  var prompt="以下是对话历史：\n"+h+"\n\n用户的最新问题："+question+"\n\n如果最新问题已经是一句完整独立的问题（没有指代词如'它''这个''那个'、没有省略主语），直接原样输出。\n否则，把指代词替换成历史中对应的实体，输出一个完整的独立问题。\n只输出重写后的问题，不要任何解释。";
   try{
-    var r=await fetch(API+"/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,dataset:DATASET,methods:["local"]})});
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    var d=await r.json(),a=d[0];
-    if(a.error){p.querySelector(".bubble").innerHTML='<span class="err">'+esc(a.error)+'</span>';return;}
-    var ans=esc(a.response||"(无回答)").replace(/\n/g,"<br>"),ctx=a.context||{},parts=[];
-    for(var k of["reports","entities","relationships","sources","claims"])if(ctx[k]&&ctx[k].length)parts.push(k+":"+ctx[k].length);
-    var meta=parts.length?'<div class="meta">引用：'+parts.join("，")+"（语料：宠物养护知识库）</div>":"";
-    p.querySelector(".bubble").innerHTML=ans+meta;
+    var r=await fetch("/ollama/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"qwen2.5:14b",messages:[{role:"user",content:prompt}],stream:false,temperature:0})});
+    if(!r.ok)return question;
+    var d=await r.json();
+    var rewritten=d.choices[0].message.content.trim().replace(/^["'"']+|["'"']+$/g,"");
+    console.log("[rewrite]",question,"→",rewritten);
+    return rewritten||question;
+  }catch(e){return question;}
+}
+
+/* ---------- GraphRAG 知识库（指代消解后检索 + 可展开引用） ---------- */
+function buildCitePanel(ctx){
+  var groups=[];
+  if(ctx.sources&&ctx.sources.length){
+    var items=ctx.sources.map(function(s){
+      var title=esc(s.title||s.id||"");
+      var body=esc(s.text||s.content||JSON.stringify(s));
+      return '<div class="cite-item" onclick="this.classList.toggle(\'expanded\')"><div class="cite-title">📄 '+title+'（点击展开）</div><div class="cite-body">'+body+'</div></div>';
+    }).join("");
+    groups.push('<div class="cite-group"><div class="cite-group-title">📚 原文段落</div>'+items+'</div>');
+  }
+  if(ctx.reports&&ctx.reports.length){
+    var items=ctx.reports.map(function(r){
+      var title=esc(r.title||r.id||"");
+      var body=esc(r.content||"");
+      return '<div class="cite-item" onclick="this.classList.toggle(\'expanded\')"><div class="cite-title">📋 '+title+'（点击展开）</div><div class="cite-body">'+body+'</div></div>';
+    }).join("");
+    groups.push('<div class="cite-group"><div class="cite-group-title">📋 社区报告</div>'+items+'</div>');
+  }
+  if(ctx.entities&&ctx.entities.length){
+    var items=ctx.entities.map(function(e){
+      return '<div class="cite-item"><div class="cite-title">🏷️ '+esc(e.entity||e.id)+" — "+esc(e.description||"")+'</div></div>';
+    }).join("");
+    groups.push('<div class="cite-group"><div class="cite-group-title">🏷️ 相关实体</div>'+items+'</div>');
+  }
+  if(ctx.relationships&&ctx.relationships.length){
+    var items=ctx.relationships.map(function(r){
+      var label=esc(r.source||"")+" → "+esc(r.target||"");
+      var desc=esc(r.description||"");
+      return '<div class="cite-item"><div class="cite-title">🔗 '+label+'</div><div class="cite-body" style="display:block;color:#666;border:none;padding:0;margin:0">'+desc+'</div></div>';
+    }).join("");
+    groups.push('<div class="cite-group"><div class="cite-group-title">🔗 知识关系</div>'+items+'</div>');
+  }
+  if(!groups.length)return "";
+  var id="cp_"+Math.random().toString(36).slice(2,8);
+  return '<div class="cite-toggle" onclick="var p=document.getElementById(\''+id+'\');p.classList.toggle(\'open\');this.textContent=p.classList.contains(\'open\')?\'▾ 收起引用\':\'▸ 查看引用\'">▸ 查看引用</div><div class="cite-panel" id="'+id+'">'+groups.join("")+'</div>';
+}
+async function askRAG(question){
+  /* 先做指代消解，把"它能吃什么"→"金毛犬能吃什么" */
+  var q=chatHistory.length>=2?await rewriteQuery(question):question;
+  /* 不传 history——避免后端把旧回复注入上下文导致回答僵硬 */
+  var body={query:q,dataset:DATASET,methods:["local"]};
+  var r=await fetch(API+"/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error("RAG HTTP "+r.status);
+  var d=await r.json(),a=d[0];
+  if(a.error)throw new Error(a.error);
+  var ctx=a.context||{};
+  return{html:renderMd(a.response||"(无回答)")+buildCitePanel(ctx),response:a.response||""};
+}
+
+/* ---------- 主入口 ---------- */
+async function ask(){
+  var q=document.getElementById("q").value.trim();if(!q)return;
+  addMsg("user",esc(q));document.getElementById("q").value="";
+  var topic=resolveTopic(q);
+  addToHistory("user",q,topic);
+  var p=document.createElement("div");p.className="msg ai";
+  p.innerHTML='<div class="bubble">'+(topic==="pet"?'📚 查询知识库…':'💬 思考中…')+'</div>';
+  chatlog.appendChild(p);chatlog.scrollTop=chatlog.scrollHeight;
+  try{
+    if(topic==="pet"){
+      var r=await askRAG(q);
+      addToHistory("assistant",r.response,"pet");
+      p.querySelector(".bubble").innerHTML=r.html;
+    }else{
+      var ans=await askOllama(q,"general");
+      addToHistory("assistant",ans,"general");
+      p.querySelector(".bubble").innerHTML='<div class="meta" style="margin-bottom:4px">💬 基于模型知识回答（非知识库）</div>'+renderMd(ans);
+    }
   }catch(e){p.querySelector(".bubble").innerHTML='<span class="err">失败：'+esc(String(e))+'</span>';}
 }
-var sel=document.getElementById("breed");
+
+/* ===== 首屏免责声明 ===== */
+function showDisclaimerIfNeeded(){
+  try { if (localStorage.getItem("petcare_ack")) return; } catch(e){}
+  var mask = document.createElement("div"); mask.id = "mask";
+  mask.innerHTML = '<div class="card"><h2>⚠️ 重要提示</h2>'+
+    '<p>本系统提供的所有信息（疾病、用药、食物毒性、疫苗等）仅供<b>科普参考</b>，'+
+    '不构成兽医诊疗建议，<b>不能替代执业兽医的诊断与治疗</b>。每条信息附数据来源（OMIA / ASPCA / Merck / Plumb\'s 等）。'+
+    '遇到宠物健康问题请及时就医。点击下方按钮表示您已了解并同意。</p>'+
+    '<button onclick="document.getElementById(\'mask\').remove();try{localStorage.setItem(\'petcare_ack\',\'1\')}catch(e){}">我已了解并继续</button></div>';
+  document.body.appendChild(mask);
+}
+
+/* init */
+var sel = document.getElementById("breed");
 BREEDS.forEach(function(b){var o=document.createElement("option");o.value=o.textContent=b;sel.appendChild(o);});
-sel.value="金毛寻回犬";renderBreed();
-document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask();}});
+sel.value = "金毛寻回犬";
+initNetwork();
+renderBreed();
+document.getElementById("q").addEventListener("keydown", function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask();}});
+showDisclaimerIfNeeded();
 </script>
 </body>
 </html>

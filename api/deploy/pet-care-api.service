@@ -1,0 +1,16 @@
+[Unit]
+Description=pet-care-graph API (Neo4j 图谱查询)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/yx/pet-care-graph/api
+EnvironmentFile=/yx/pet-care-graph/api/.env
+Environment="PATH=/yx/graphrag/.venv/bin:/usr/local/bin:/usr/bin"
+ExecStart=/yx/graphrag/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8010 --workers 1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
